@@ -28,11 +28,15 @@ Este repositório contém o código fonte do sistema "iLearn", desenvolvido em D
 
 #### Imagens
 
-```
+##### Tela de Login
 ![Tela de Login](iLearn/usuarios/static/assets/login.png)
+
+##### Catálogo de Cursos
 ![Catálogo de Cursos](iLearn/usuarios/static/assets/catalogo.png)
+
+##### Carrinho e Pagamento
 ![Carrinho e Pagamento](iLearn/usuarios/static/assets/checkout.png)
-```
+
 
 ### Pré-requisitos
 
