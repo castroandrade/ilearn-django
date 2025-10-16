@@ -1,0 +1,79 @@
+.container {
+    width: 100%;
+    margin: 0 auto;
+    min-height: 1000px;
+}
+
+.container-title {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    overflow: hidden;
+    padding: 40px 10px;
+    text-align: center;
+}
+
+hr.solid {
+    margin-top: 40px;
+    width: 75%;
+    border-top: 1px solid #292827;
+}
+
+.container-ext-list {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    overflow: hidden;
+    text-align: center;
+}
+
+.container-list {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+h1.title {
+    max-width: 50%;
+    margin: 0 auto;
+    font-family: 'Didact Gothic';
+    font-size: 32px;
+    color: #292827;
+}
+
+.courses-name {
+    font-family: 'Didact Gothic';
+    font-size: 18px;
+    color: #292827;
+    text-decoration: none;
+    text-align: left;
+    flex: 1;
+}
+
+.card {
+    max-width: 1200px;
+    height: 50px;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    text-decoration: none;
+    justify-content: space-between;
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    /* Alinhamento vertical */
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.card:hover {
+    border: 1px solid #5E17EB;
+    background-color: #e9e4f5
+}
+
+.fa solid fa-arrow-right {
+    width: 150px;
+    height: 150px;
+}

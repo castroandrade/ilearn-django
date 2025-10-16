@@ -1,0 +1,66 @@
+{% extends './base.html' %}
+{% load static %}
+{% block content %}
+{% load carrinho_extras %}
+
+<!DOCTYPE html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Carrinho</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/index.css' %}">
+    <link href='https://fonts.googleapis.com/css?family=Josefin+Sans' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Didact+Gothic' rel='stylesheet'>
+    <script src="https://kit.fontawesome.com/6b2d7bf30b.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    {% load humanize %}
+    {% load l10n %}
+
+    <div class="container">
+        <div class="container-title">
+            <h1 class="title">Carrinho de Compras</h1>
+            <hr class="solid-2">
+        </div>
+
+        {% if carrinho %}
+        <div class="container-ext-list">
+            <table class="table-style">
+                <tr">
+                    <th style="width: 300px; font-family: 'Josefin Sans'; height: 30px;">Curso</th>
+                    <th style="width: 300px; font-family: 'Josefin Sans'; height: 30px;">Quantidade</th>
+                    <th style="width: 300px; font-family: 'Josefin Sans'; height: 30px;">Preço Unitário</th>
+                    <th style="width: 300px; font-family: 'Josefin Sans'; height: 30px;">Ações</th>
+                </tr>
+                {% for key, item in carrinho.items %}
+                <tr>
+                    <td style="width: 300px; height: 30px;"><p style="font-family: 'Josefin Sans';">{{ item.nome }} </p></td>
+                    <td style="width: 300px; height: 30px;"><p style="font-family: 'Josefin Sans'; text-align: center;">{{ item.quantidade }}</p></td>
+                    <td style="width: 300px; height: 30px;"><p style="font-family: 'Josefin Sans'; text-align: center;">R$ {{ item.preco | floatformat:2 | intcomma | localize }}</p></td>
+                    <td style="width: 300px; height: 30px;"><p style="font-family: 'Josefin Sans'; text-align: center;">
+                        <a style="color: #5E17EB; text-decoration: none;" href="{% url 'cursos:remover_do_carrinho' key %}">Remover</a>
+                    </p></td>
+                </tr>
+                {% endfor %}
+            </table>
+            <div class="container-total">
+                <hr class="solid-2">
+                <p style="font-family: 'Josefin Sans'; font-size: 20px; font-weight: 500; margin: 50px;"><strong>Total:</strong> R$ {{ total | floatformat:2 | intcomma | localize}}</p>
+            </div>
+            <a href="{% url 'cursos:comprar_carrinho' %}">
+                <button class="btn-moderno">
+                    Finalizar Compra
+                </button>
+            </a>
+            {% else %}
+            <p class="no-courses">Seu carrinho está vazio.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+
+</html>
+{% endblock content %}

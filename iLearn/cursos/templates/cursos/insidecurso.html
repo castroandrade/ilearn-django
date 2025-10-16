@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+{% extends './base.html' %}
+{% load static %}
+{% block content %}
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{modulo.nameModuloCurso}}</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/insidecurso.css' %}">
+    <link href='https://fonts.googleapis.com/css?family=Josefin+Sans' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Didact+Gothic' rel='stylesheet'>
+    <script src="https://kit.fontawesome.com/6b2d7bf30b.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="container">
+        <div class="container-title">
+            <h1 class="title">{{modulo.nameModuloCurso}} do Curso de {{curso.nameCurso}}</h1>
+            <hr class="solid">
+        </div>
+        <div class="container-ext-list">
+
+            <div class="container-list">
+                {% if modulo.video_set.all %}
+                {% for video in modulo.video_set.all %}
+                <div class="card-video">
+                    <div class="card-video-top">
+                        <span style="font-size: 50px; color: #292827;"></span>
+                        <i class="fa-solid fa-video fa-2em"></i>
+                        </span>
+                        <p class="courses-name">
+                            {{video.nameVideo}}
+                        </p>
+                    </div>
+                    <iframe width="1200" height="675" src={{video.linkVideo}}
+                        title="3 DICAS PARA UMA INTRODUÇÃO PERFEITA | Prof. Romulo Bolivar" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                {% endfor %}
+                {% endif %}
+            </div>
+
+            <div class="container-list">
+                {% if modulo.resumo_set.all %}
+                {% for resumo in modulo.resumo_set.all %}
+                <a class="card-resumo" href={{resumo.textResumo}} target="_blank">
+                    <p class="courses-name">
+                        {{resumo.nameResumo}}
+                    </p>
+                    <span style="font-size: 50px; color: #292827;">
+                        <i class="fa-solid fa-download fa-2em"></i>
+                    </span>
+                </a>
+                {% endfor %}
+                {% endif %}
+            </div>
+
+            <div class="container-list">
+                {% if modulo.podcast_set.all %}
+                {% for podcast in modulo.podcast_set.all %}
+                <div class="card-podcast">
+                    <div class="card-podcast-top">
+                        <span style="font-size: 50px; color: #292827;"></span>
+                        <i class="fa-solid fa-microphone fa-2em"></i>
+                        </span>
+                        <p class="courses-name">
+                            {{podcast.namePodcast}}
+                        </p>
+                    </div>
+                    <audio controls class="audio">
+                        <source src="{% static 'assets/modulo-1-introducao.mp3' %}" type="audio/mpeg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+                {% endfor %}
+                {% endif %}
+            </div>
+
+            <div class="container-list-quest">
+                {% if modulo.perguntaquiz_set.all %}
+                {% for perguntaquiz in modulo.perguntaquiz_set.all %}
+                <div class="card-pergunta-quiz">
+                    <div class="card-pergunta-quiz-top">
+                        <span style="font-size: 50px; color: #292827;"></span>
+                        <i class="fa-solid fa-fire fa-2em"></i>
+                        </span>
+                        <p class="courses-name">
+                            {{perguntaquiz.textPerguntaQuiz}}
+                        </p>
+                    </div>
+                    {% if perguntaquiz.respostaquiz_set.all %}
+                    {% for respostaquiz in perguntaquiz.respostaquiz_set.all %}
+                    <label class="courses-name-quiz"><input type="radio" name="resposta"
+                            value="{{respostaquiz.is_responseRespostaQuiz}}-{{forloop.counter}}"
+                            style="margin-right: 10px;">{{respostaquiz.textRespostaQuiz}}</label>
+                    {% endfor %}
+                    <div class="courses-name-quiz-response1" id="resultado1" style="display: none;"></div>
+                    <div class="courses-name-quiz-response0" id="resultado0" style="display: none;"></div>
+                    <button class="btn-moderno" onclick="verificarResposta()">Responder</button>
+                    {% endif %}
+
+                </div>
+                {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function verificarResposta() {
+            // Obtém todos os elementos de rádio
+            const radios = document.getElementsByName('resposta');
+
+            // Encontra o rádio selecionado
+            let selectedRadio;
+            for (let i = 0; i < radios.length; i++) {
+                if (radios[i].checked) {
+                    selectedRadio = radios[i];
+                    break;
+                }
+            }
+
+            // Verifica se a resposta está correta
+            const respostaCorreta = selectedRadio.value.split('-')[0] === 'True';
+
+            const resultadoElement1 = document.getElementById('resultado1');
+            const resultadoElement0 = document.getElementById('resultado0')
+            if (respostaCorreta) {
+                resultadoElement1.textContent = "Parabéns! Você acertou!";
+                resultadoElement0.style.display = 'none'; // Exibe a mensagem
+                resultadoElement1.style.display = 'block'; // Exibe a mensagem
+            } else {
+                resultadoElement0.textContent = "Que pena! A resposta correta era outra.";
+                resultadoElement1.style.display = 'none'; // Exibe a mensagem
+                resultadoElement0.style.display = 'block'; // Exibe a mensagem
+            }
+
+        }
+    </script>
+
+</body>
+
+</html>
+{% endblock content %}

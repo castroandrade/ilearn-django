@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+{% extends './base.html' %}
+{% load static %}
+{% block content %}
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{curso.nameCurso}}</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/modulocurso.css' %}">
+    <link href='https://fonts.googleapis.com/css?family=Josefin+Sans' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Didact+Gothic' rel='stylesheet'>
+    <script src="https://kit.fontawesome.com/6b2d7bf30b.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="container">
+        <div class="container-title">
+            <h1 class="title">Módulos do Curso de {{curso.nameCurso}}</h1>
+            <hr class="solid">
+        </div>
+        <div class="container-ext-list">
+            <div class="container-list">
+                {% if curso.modulocurso_set.all %}
+
+                {% for modulo in curso.modulocurso_set.all %}
+                <a class="card" href="{% url 'cursos:listarInsideModuloCurso' curso.id modulo.id %}">
+                    <p class="courses-name">
+                        {{modulo.nameModuloCurso}}
+                    </p>
+                    <span style="font-size: 50px; color: #292827;">
+                        <i class="fa-solid fa-arrow-right fa-2em"></i>
+                    </span>
+                </a>
+                {% endfor %}
+
+                {% else %}
+                <p class="courses-name">Nenhum módulo do curso disponível</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
+{% endblock content %}

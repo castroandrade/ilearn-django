@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+{% extends './base.html' %}
+{% load static %}
+{% block content %}
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cursos</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/index.css' %}">
+    <link href='https://fonts.googleapis.com/css?family=Josefin+Sans' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Didact+Gothic' rel='stylesheet'>
+    <script src="https://kit.fontawesome.com/6b2d7bf30b.js" crossorigin="anonymous"></script>
+</head>
+
+<body onload="formatarPreco()">
+    {% load humanize %}
+    {% load l10n %}
+    <div class="container">
+        <div class="container-title">
+            <h1 class="title">Nossos Cursos</h1>
+            <hr class="solid">
+        </div>
+        <div class="container-ext-list">
+
+            <form method="GET">
+                <input type="text" class="form-control" placeholder="Busque um curso" name="search" id="search">
+                <div class="input-group-prepend">
+                    <button class="btn btn-outline-secondary" type="submit" id="button-addon1">Buscar</button>
+                </div>
+            </form>
+
+            <div class="container-list">
+                {% if cursos_list %}
+                {% for curso in cursos_list %}
+                <a class="card" href="{% if request.user.is_authenticated %}
+                    {% if curso.id in cursos_comprados %}
+                        {% url 'cursos:listarModuloCurso' curso.id %}
+                    {% else %}
+                        {% url 'cursos:adicionar_ao_carrinho' curso.id %}
+                    {% endif %}
+                {% else %}
+                    {% url 'cursos:adicionar_ao_carrinho' curso.id %}
+                {% endif %}">
+                    <span style="font-size: 150px; color: #5E17EB;">
+                        <i class="fa-solid fa-book-open fa-2em"></i>
+                    </span>
+                    <p class="courses-name">
+                        Curso de {{ curso.nameCurso }} Completo
+                    </p>
+                    {% if curso.locationCurso == 'BR' %}
+                    <p class="courses-price">
+                        R$ {{ curso.priceCurso | floatformat:2 | intcomma | localize }}
+                    </p>
+                    {% else %}
+                    <p class="courses-price">
+                        US$ {{ curso.priceCurso | floatformat:2 | intcomma | localize }}
+                    </p>
+                    {% endif %}
+                    <button class="btn-moderno">
+                        {% if request.user.is_authenticated %}
+                            {% if curso.id in cursos_comprados %}
+                                Acessar Curso
+                            {% else %}
+                                Comprar
+                            {% endif %}
+                        {% else %}
+                            Comprar
+                        {% endif %}
+                    </button>
+                </a>
+                {% endfor %}
+                {% endif %}
+            </div>
+            
+            <div class="pagination">
+                <span class="step-links">
+                    {% if cursos_list.has_previous %}
+                    <a href="?page=1">&laquo;</a>
+                    <a href="?page={{ cursos_list.previous_page_number }}">&lsaquo;</a>
+                    {% endif %}
+
+                    <span class="current">
+                        Página {{ cursos_list.number }} de {{ cursos_list.paginator.num_pages }}
+                    </span>
+
+                    {% if cursos_list.has_next %}
+                    <a href="?page={{ cursos_list.next_page_number }}">&rsaquo;</a>
+                    <a href="?page={{ cursos_list.paginator.num_pages }}">&raquo;</a>
+                    {% endif %}
+                </span>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
+{% endblock content %}

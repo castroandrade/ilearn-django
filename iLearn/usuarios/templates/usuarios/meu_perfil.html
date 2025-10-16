@@ -1,0 +1,81 @@
+{% extends "cursos/base.html" %}
+{% load static %}
+
+<!DOCTYPE html>
+
+
+{% block content %}
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Meus Cursos</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/index.css' %}">
+    <link href='https://fonts.googleapis.com/css?family=Josefin+Sans' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Didact+Gothic' rel='stylesheet'>
+    <script src="https://kit.fontawesome.com/6b2d7bf30b.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    {% load humanize %}
+    {% load l10n %}
+    <div class="container">
+        <div class="container-title">
+            <h1 class="title">Meus Cursos</h1>
+            <hr class="solid">
+        </div>
+        <div class="container-ext-list">
+            <div class="container-list">
+                {% if cursos %}
+                    {% for curso in cursos %}
+                    <a class="card" href="{% url 'cursos:listarModuloCurso' curso.id %}">
+                        <span style="font-size: 150px; color: #5E17EB;">
+                            <i class="fa-solid fa-book-open fa-2em"></i>
+                        </span>
+                        <p class="courses-name">
+                            Curso de {{ curso.nameCurso }} Completo
+                        </p>
+                        {% if curso.locationCurso == 'BR' %}
+                        <p class="courses-price">
+                            R$ {{ curso.priceCurso | floatformat:2 | intcomma | localize }}
+                        </p>
+                        {% else %}
+                        <p class="courses-price">
+                            US$ {{ curso.priceCurso | floatformat:2 | intcomma | localize }}
+                        </p>
+                        {% endif %}
+                        <button class="btn-moderno">Acessar Curso</button>
+                    </a>
+                    {% endfor %}
+                {% else %}
+                    <p class="no-courses">Você ainda não possui nenhum curso.</p>
+                {% endif %}
+            </div>
+
+            <!-- Paginação -->
+            <div class="pagination">
+                <span class="step-links">
+                    {% if cursos.has_previous %}
+                    <a href="?page=1">&laquo;</a>
+                    <a href="?page={{ cursos.previous_page_number }}">&lsaquo;</a>
+                    {% endif %}
+
+                    <span class="current">
+                        Página {{ cursos.number }} de {{ cursos.paginator.num_pages }}
+                    </span>
+
+                    {% if cursos.has_next %}
+                    <a href="?page={{ cursos.next_page_number }}">&rsaquo;</a>
+                    <a href="?page={{ cursos.paginator.num_pages }}">&raquo;</a>
+                    {% endif %}
+                </span>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
+{% endblock %}
+</html>

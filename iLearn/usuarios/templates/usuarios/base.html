@@ -1,0 +1,43 @@
+{%load static%}
+<html lang="pt-br">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/base.css' %}">
+    <link href='https://fonts.googleapis.com/css?family=Josefin+Sans' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Didact+Gothic' rel='stylesheet'>
+    <link rel="shortcut icon" href="{% static 'assets/favicon.ico' %}">
+</head>
+
+<body>
+
+    <div class="container-header">
+        <div class="header">
+            <a href="{% url 'cursos:listarCurso' %}">
+                <img class="logo" src="{% static 'assets/logo_ilearn.png' %}">
+            </a>
+            <div class="header-right">
+                <a href="{% url 'cursos:listarCurso' %}">Cursos</a>
+                <a href="{% url 'cursos:listarCurso' %}">Perfil</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-body">
+        <div class="body">
+            {% block content %}
+            {% endblock content %}
+        </div>
+    </div>
+
+    <div class="container-footer">
+        <div class="footer">
+            <p>© 2024 por iLearn. Todos os direitos reservados.</p>
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,225 @@
+.container {
+    width: 100%;
+    margin: 0 auto;
+    min-height: 1000px;
+}
+
+.container-title {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    overflow: hidden;
+    padding: 40px 10px;
+    text-align: center;
+}
+
+.container-total {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    overflow: hidden;
+    text-align: center;
+}
+
+hr.solid {
+    margin-top: 40px;
+    width: 50%;
+    border-top: 1px solid #292827;
+}
+
+hr.solid-2 {
+    margin-top: 40px;
+    width: 100%;
+    border-top: 1px solid #292827;
+}
+
+.container-ext-list {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    overflow: hidden;
+    text-align: center;
+}
+
+.container-list {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    display: grid;
+    grid-template-columns: auto auto auto auto;
+    gap: 10px;
+    margin-bottom: 70px;
+}
+
+h1.title {
+    font-family: 'Didact Gothic';
+    font-size: 32px;
+    color: #292827;
+}
+
+.courses-name {
+    font-family: 'Didact Gothic';
+    font-size: 18px;
+    color: #292827;
+    text-decoration: none;
+    text-align: center;
+}
+
+.courses-price {
+    font-family: 'Didact Gothic';
+    font-size: 32px;
+    color: #5E17EB;
+    text-decoration: none;
+}
+
+.card {
+    width: 250px;
+    flex: 1;
+    max-height: 100%;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    text-decoration: none;
+    justify-content: space-between;
+    display: flex;
+    flex-direction: column;
+    /* Alinhamento vertical */
+    align-items: center;
+    /* Alinhamento horizontal */
+
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.card:hover {
+    border: 1px solid #5E17EB;
+    background-color: #e9e4f5
+}
+
+.fa solid fa-book-open {
+    width: 150px;
+    height: 150px;
+}
+
+.btn-moderno {
+    background-color: #5E17EB;
+    font-family: 'Josefin Sans';
+    text-transform: uppercase;
+    color: white;
+    padding: 10px 30px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 14px;
+    border-radius: 8px;
+
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.btn-moderno:hover {
+    background-color: #292827;
+}
+
+/* Pagination styles */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 70px;
+}
+
+.step-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.step-links a {
+    color: #292827;
+    text-decoration: none;
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.step-links a:hover {
+    border: 1px solid #5E17EB;
+    background-color: #e9e4f5;
+}
+
+.step-links .current {
+    font-family: 'Didact Gothic';
+    font-size: 18px;
+    color: #292827;
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+/* Search Form */
+
+form {
+    flex-direction: row;
+    display: flex;
+    margin: 20px;
+    justify-content: center;
+}
+
+.input-group-prepend {
+    display: flex;
+    align-items: center;
+}
+
+.form-control {
+    width: 700px;
+    height: 35px;
+    padding-left: 10px;
+    padding-bottom: 2px;
+    font-family: 'Didact Gothic';
+    font-size: 16px;
+    color: #292827;
+    border: 1px solid #ccc;
+    border-radius: 8px 0 0 8px;
+    /* Arredonda as bordas esquerda e inferior */
+    border-right: none;
+    /* Remove a borda direita para integrar com o botão */
+}
+
+.btn:hover {
+    border: 1px solid #5E17EB;
+    background-color: #e9e4f5;
+}
+
+.btn {
+    width: 100px;
+    height: 40px;
+    font-family: 'Didact Gothic';
+    font-size: 18px;
+    color: #292827;
+    border: 1px solid #ccc;
+    border-radius: 0 8px 8px 0;
+    transition: background-color 0.3s ease-in-out;
+    /* Arredonda as bordas direita e inferior */
+}
+
+.input-group {
+    /* Ajuste a largura conforme necessário */
+    margin: 0 auto;
+    /* Centraliza o grupo horizontalmente */
+}
+
+.no-courses {
+    width: 1200px;
+    font-family: 'Josefin Sans';
+    color: black;
+    text-align: center;
+    margin: 0 auto;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.table-style {
+    margin: 0 auto;
+}
